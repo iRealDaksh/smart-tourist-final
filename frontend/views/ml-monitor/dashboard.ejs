@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/ml-monitor.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="ml-monitor-container">
+        <!-- Header -->
+        <header class="ml-header">
+            <h1>🤖 ML Anomaly Detection Monitor</h1>
+            <div class="status-indicators">
+                <div class="status-item">
+                    <span class="status-label">AI Service:</span>
+                    <span id="ai-status" class="status-badge">Checking...</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Sensor Data:</span>
+                    <span id="sensor-status" class="status-badge">Disconnected</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Last Update:</span>
+                    <span id="last-update">Never</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard-grid">
+            <!-- Real-time Data Display -->
+            <div class="data-card">
+                <h3>📊 Real-time Sensor Data</h3>
+                <div class="sensor-grid">
+                    <div class="sensor-item">
+                        <label>Heart Rate:</label>
+                        <span id="heart-rate" class="sensor-value">--</span>
+                        <span class="unit">BPM</span>
+                    </div>
+                    <div class="sensor-item">
+                        <label>SpO2:</label>
+                        <span id="spo2" class="sensor-value">--</span>
+                        <span class="unit">%</span>
+                    </div>
+                    <div class="sensor-item">
+                        <label>Acceleration X:</label>
+                        <span id="accel-x" class="sensor-value">--</span>
+                        <span class="unit">m/s²</span>
+                    </div>
+                    <div class="sensor-item">
+                        <label>Acceleration Y:</label>
+                        <span id="accel-y" class="sensor-value">--</span>
+                        <span class="unit">m/s²</span>
+                    </div>
+                    <div class="sensor-item">
+                        <label>Acceleration Z:</label>
+                        <span id="accel-z" class="sensor-value">--</span>
+                        <span class="unit">m/s²</span>
+                    </div>
+                    <div class="sensor-item">
+                        <label>GPS Location:</label>
+                        <span id="gps-location" class="sensor-value">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ML Predictions -->
+            <div class="prediction-card">
+                <h3>🧠 ML Predictions</h3>
+                <div class="prediction-grid">
+                    <div class="prediction-item">
+                        <label>Overall Severity:</label>
+                        <span id="severity" class="severity-badge">Normal</span>
+                    </div>
+                    <div class="prediction-item">
+                        <label>Isolation Forest:</label>
+                        <span id="iso-forest" class="prediction-value">Normal</span>
+                    </div>
+                    <div class="prediction-item">
+                        <label>LSTM Autoencoder:</label>
+                        <span id="lstm-pred" class="prediction-value">Normal</span>
+                    </div>
+                    <div class="prediction-item">
+                        <label>Alert Types:</label>
+                        <span id="alert-types" class="alert-types">None</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="chart-card">
+                <h3>📈 Real-time Charts</h3>
+                <div class="chart-container">
+                    <canvas id="vitalsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>📊 Acceleration Data</h3>
+                <div class="chart-container">
+                    <canvas id="accelChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Alerts History -->
+            <div class="alerts-card">
+                <h3>🚨 Alert History</h3>
+                <div id="alerts-list" class="alerts-list">
+                    <div class="no-alerts">No alerts detected</div>
+                </div>
+            </div>
+
+            <!-- Model Status -->
+            <div class="model-card">
+                <h3>🔧 Model Status</h3>
+                <div class="model-status">
+                    <div class="model-item">
+                        <span class="model-name">Isolation Forest:</span>
+                        <span id="iso-status" class="model-status-badge">Loading...</span>
+                    </div>
+                    <div class="model-item">
+                        <span class="model-name">LSTM Autoencoder:</span>
+                        <span id="lstm-status" class="model-status-badge">Loading...</span>
+                    </div>
+                    <div class="model-item">
+                        <span class="model-name">LSTM Scaler:</span>
+                        <span id="scaler-status" class="model-status-badge">Loading...</span>
+                    </div>
+                    <div class="model-item">
+                        <span class="model-name">LSTM Threshold:</span>
+                        <span id="threshold-status" class="model-status-badge">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button id="start-monitoring" class="btn btn-primary">Start Monitoring</button>
+            <button id="stop-monitoring" class="btn btn-secondary">Stop Monitoring</button>
+            <button id="test-connection" class="btn btn-info">Test Connection</button>
+            <button id="clear-alerts" class="btn btn-warning">Clear Alerts</button>
+        </div>
+    </div>
+
+    <script src="/js/ml-monitor.js"></script>
+</body>
+</html>
